@@ -140,3 +140,92 @@ Server: Client: hello
 user 2: welcome
 Client: welcome
 Server: Client: welcome
+Server: Welcome user 1
+Server: Welcome user 1
+Server: Welcome user 2
+user 2: hello
+user 2: hello
+Server: user 2: hello
+user 2: dm 1 hello
+user 2 -> user 1: hello
+Server: DM from user 2: hello
+user 4: hello
+user 1: hello
+Server: user 1: hello
+user 4: hello
+user 1: hello
+Server: user 1: hello
+user 4: das
+user 1: das
+Server: user 1: das
+user 4: da
+user 1: da
+Server: user 1: da
+user 4: d
+user 1: d
+Server: user 1: d
+user 4: a
+user 1: a
+Server: user 1: a
+user 4: d
+user 1: d
+Server: user 1: d
+user 4: da
+user 1: da
+Server: user 1: da
+user 4: da
+user 1: da
+Server: user 1: da
+user 4: d
+user 1: d
+Server: user 1: d
+user 4: a
+user 1: a
+Server: user 1: a
+user 4: da
+user 1: da
+Server: user 1: da
+user 4: da
+user 1: da
+Server: user 1: da
+user 4: 
+user 4: 
+user 4: 
+Server: Welcome user 1
+Server: Welcome user 2
+user 2: hello
+user 2: hello
+Server: user 2: hello
+
+user 2: hello
+user 2: hello
+Server: user 2: hello
+
+user 2: 
+user 2: 
+user 2: 
+Welcome user 1
+Welcome user 2
+user 1: hello
+user 2: hello
+user 2: hello
+
+user 1: hello
+user 1: hello
+user 1: hello
+
+user 1: dm user 2 hello
+User NaN not found
+
+user 2 -> user 2: hello
+user 1: dm 2 hello
+DM from user 2: hello
+
+user 1: dm 1 hello
+user 1 -> user 1: hello
+DM from user 1: hello
+
+user 1: dm 2 hello
+user 1 -> user 2: hello
+DM from user 1: hello
+

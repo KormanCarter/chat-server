@@ -8,11 +8,8 @@ const client = net.createConnection(3000, () => {
 });
 
 client.on("data", (data) => {
-    num += 1
-    user = `user ${num}`
-    console.log("Welcome")
-    console.log(data)
-    fs.appendFileSync('chat.log', `Server: ${data}\n`);
+    console.log(data.toString());
+    fs.appendFileSync('chat.log', `${data.toString()}\n`);
 });
 
 client.on('error', (err) => {
@@ -20,8 +17,6 @@ client.on('error', (err) => {
 });
 
 client.on('end', () => {
-    num -= 1
-    user = `user ${num}`
     console.log('Disconnected from server');
 });
 

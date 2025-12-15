@@ -12,15 +12,34 @@ const server = net.createServer((client) => {
     client.write(`Welcome user ${userCount}`);
     
     client.on('data', (data) => {
-        fs.appendFileSync('chat.log', `Client: ${data}\n`);
-        console.log(`user ${client.userId}: ${data}`);
+        const message = data.toString().trim();
         
-        // Broadcast to all other clients
-        clients.forEach(otherClient => {
-            if (otherClient !== client) {
-                otherClient.write(`Client: ${data}`);
+       
+        if (message.startsWith('dm ')) {
+            const parts = message.split(' ');
+            const targetUserId = parseInt(parts[1]);
+            const dmMessage = parts.slice(2).join(' ');
+            
+
+            const targetClient = clients.find(c => c.userId === targetUserId);
+            
+            if (targetClient) {
+                targetClient.write(`DM from user ${client.userId}: ${dmMessage}\n`);
+                fs.appendFileSync('chat.log', `user ${client.userId} -> user ${targetUserId}: ${dmMessage}\n`);
+                console.log(`user ${client.userId} DM to user ${targetUserId}: ${dmMessage}`);
+            } else {
+                client.write(`User ${targetUserId} not found\n`);
             }
-        });
+        } else {
+            fs.appendFileSync('chat.log', `user ${client.userId}: ${message}\n`);
+            console.log(`user ${client.userId}: ${message}`);
+            
+            clients.forEach(otherClient => {
+                if (otherClient !== client) {
+                    otherClient.write(`user ${client.userId}: ${message}\n`);
+                }
+            });
+        }
     });
     
     client.on('end', () => {
